@@ -51,3 +51,10 @@ brew install librsvg
 rsvg-convert -o assets/rgate-icon.png assets/rgate-icon.svg
 ./scripts/bundle-macos.sh
 ```
+
+## Ripple Carry
+
+> Four little lights in a row,\
+> all of them burning bright.\
+> Add one more and out they go—\
+> a fifth wakes up tonight.
