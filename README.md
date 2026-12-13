@@ -52,9 +52,14 @@ rsvg-convert -o assets/rgate-icon.png assets/rgate-icon.svg
 ./scripts/bundle-macos.sh
 ```
 
-## Ripple Carry
+## Night Shift
 
-> Four little lights in a row,\
-> all of them burning bright.\
-> Add one more and out they go—\
-> a fifth wakes up tonight.
+> Long past midnight, on my screen,\
+> a row of windows glows in green.\
+> I slow the clock and watch each light\
+> go out in turn, from left to right.
+>
+> And in the hush between two ticks,\
+> a little town of lines and clicks\
+> holds still until I touch a key\
+> and dawn begins in window three.
