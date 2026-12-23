@@ -1,7 +1,7 @@
 use super::{Dialog, error_text};
-use crate::{app::GateApp, view::mono_font};
+use crate::{app::GateApp, theme::ui_px, view::mono_font};
 use anyhow::{Context as _, Result};
-use gpui::{AnyElement, Context, Entity, SharedString, div, prelude::*, px};
+use gpui::{AnyElement, Context, Entity, SharedString, div, prelude::*};
 use gpui_component::{
     ActiveTheme, Sizable as _,
     button::{Button, ButtonVariants as _},
@@ -31,7 +31,7 @@ impl GateApp {
                 Label::new("Use these pins to connect an instance in your parent schematic. Edit declarations in the source, then refresh to update instance pins.")
                     .text_color(muted),
             );
-        let mut ports = v_flex().id("verilog-ports-list").max_h(px(240.0)).gap_1();
+        let mut ports = v_flex().id("verilog-ports-list").max_h(ui_px(240.0)).gap_1();
         match self
             .editor
             .circuit()
@@ -45,7 +45,7 @@ impl GateApp {
                             .gap_3()
                             .text_xs()
                             .text_color(muted)
-                            .child(div().w(px(90.0)).child("Direction"))
+                            .child(div().w(ui_px(90.0)).child("Direction"))
                             .child(div().flex_1().child("Pin"))
                             .child("Width"),
                     );
@@ -55,7 +55,7 @@ impl GateApp {
                         ports = ports.child(
                             h_flex()
                                 .gap_3()
-                                .child(div().w(px(90.0)).child(match net.port {
+                                .child(div().w(ui_px(90.0)).child(match net.port {
                                     Some(Direction::Input) => "Input →",
                                     Some(Direction::Output) => "Output ←",
                                     _ => "InOut ↔",
@@ -102,7 +102,7 @@ impl GateApp {
         cx: &mut Context<Self>,
     ) -> AnyElement {
         let muted = cx.theme().muted_foreground;
-        let mut list = v_flex().id("hdl-signals-list").h(px(350.0));
+        let mut list = v_flex().id("hdl-signals-list").h(ui_px(350.0));
         if let Some(sim) = &self.sim.live {
             let filter = query.read(cx).value().to_ascii_lowercase();
             for (index, signal) in sim
@@ -208,7 +208,7 @@ impl GateApp {
                 .child(
                     Textarea::new(source)
                         .small()
-                        .h(px(300.0))
+                        .h(ui_px(300.0))
                         .font_family(mono_font()),
                 );
         }
@@ -219,7 +219,7 @@ impl GateApp {
             .child(
                 Textarea::new(interface)
                     .small()
-                    .h(px(130.0))
+                    .h(ui_px(130.0))
                     .font_family(mono_font()),
             );
         if let Some(error) = error {

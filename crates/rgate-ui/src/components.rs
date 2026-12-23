@@ -1,9 +1,9 @@
 use crate::{
     app::{GateApp, WorkspaceTab},
     commands::{self, Command},
-    theme::{Palette, Theme},
+    theme::{Palette, Theme, ui_px},
 };
-use gpui::{AnyElement, Context, FontWeight, SharedString, Window, div, prelude::*, px};
+use gpui::{AnyElement, Context, FontWeight, SharedString, Window, div, prelude::*};
 use gpui_component::{
     ActiveTheme, Sizable as _, h_flex, input::Input, list::ListItem,
     scroll::ScrollableElement as _, v_flex,
@@ -103,7 +103,7 @@ pub struct ComponentDrag {
 fn preview(kind: GateKind, theme: Theme, palette: Palette) -> AnyElement {
     if kind == GateKind::Comment || kind == GateKind::Frame {
         div()
-            .w(px(20.))
+            .w(ui_px(20.))
             .text_center()
             .child(if kind == GateKind::Comment {
                 "T"
@@ -124,7 +124,7 @@ impl Render for ComponentDrag {
         h_flex()
             .gap_2()
             .px_2p5()
-            .h(px(32.))
+            .h(ui_px(32.))
             .bg(theme.popover)
             .text_color(theme.popover_foreground)
             .text_sm()
@@ -207,7 +207,7 @@ impl GateApp {
             .size_full()
             .child(
                 h_flex()
-                    .h(px(34.))
+                    .h(ui_px(34.))
                     .flex_none()
                     .px_2()
                     .border_b_1()

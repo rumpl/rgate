@@ -1,6 +1,6 @@
 //! Published code editor and Verilog language integration.
-use crate::{app::GateApp, commands::Command};
-use gpui::{AppContext, Context, Entity, Window, div, prelude::*, px, rgb};
+use crate::{app::GateApp, commands::Command, theme::ui_px};
+use gpui::{AppContext, Context, Entity, Window, div, prelude::*, rgb};
 use gpui_component::{
     ActiveTheme, Sizable as _,
     button::Button,
@@ -39,7 +39,7 @@ fn syntax_style(color: u32) -> gpui_component::highlighter::ThemeStyle {
 fn sync_syntax_theme(dark: bool, cx: &mut gpui::App) {
     let current = gpui_component::Theme::global_mut(cx);
     current.mono_font_family = crate::view::mono_font().into();
-    current.mono_font_size = px(14.0);
+    current.mono_font_size = ui_px(14.0);
     let mut highlight = (*current.highlight_theme).clone();
     highlight.style.syntax.keyword = Some(syntax_style(if dark { 0xc4b5fd } else { 0x7c3aed }));
     highlight.style.syntax.comment = Some(syntax_style(if dark { 0x94a3b8 } else { 0x64748b }));

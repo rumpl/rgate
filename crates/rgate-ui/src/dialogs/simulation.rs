@@ -1,7 +1,7 @@
 use super::{error_text, field_row};
-use crate::{app::GateApp, commands::Command, view::mono_font};
+use crate::{app::GateApp, commands::Command, theme::ui_px, view::mono_font};
 use anyhow::{Context as _, Result};
-use gpui::{AnyElement, Context, Entity, div, prelude::*, px};
+use gpui::{AnyElement, Context, Entity, div, prelude::*};
 use gpui_component::{
     ActiveTheme, h_flex, input::InputState, label::Label, scroll::ScrollableElement as _, v_flex,
 };
@@ -52,7 +52,7 @@ impl GateApp {
             .unwrap_or_default();
         let mut listing = v_flex()
             .id("memory-words")
-            .h(px(220.0))
+            .h(ui_px(220.0))
             .p_2()
             .bg(panel)
             .rounded(radius)
@@ -140,7 +140,7 @@ impl GateApp {
             .child(
                 v_flex()
                     .id("terminal-output")
-                    .h(px(200.0))
+                    .h(ui_px(200.0))
                     .p_2()
                     .bg(panel)
                     .border_1()

@@ -2,10 +2,11 @@ use crate::{
     app::{GateApp, WorkspaceTab},
     canvas,
     commands::Command,
+    theme::ui_px,
 };
 use gpui::{
     AnyElement, Context, CursorStyle, FontWeight, MouseButton, SharedString, Window,
-    canvas as drawing, div, prelude::*, px, rgb,
+    canvas as drawing, div, prelude::*, rgb,
 };
 use gpui_component::{
     ActiveTheme, Icon, Sizable as _,
@@ -76,7 +77,7 @@ impl GateApp {
                     .gap_1p5()
                     .px_2()
                     .py_0p5()
-                    .rounded(px(3.0))
+                    .rounded(ui_px(3.0))
                     .bg(theme.secondary)
                     .child(
                         Icon::new(if self.sim.running {
@@ -199,10 +200,10 @@ impl GateApp {
                         h_flex()
                             .w_full()
                             .gap_3()
-                            .child(div().w(px(170.0)).truncate().child(net.name.clone()))
+                            .child(div().w(ui_px(170.0)).truncate().child(net.name.clone()))
                             .child(
                                 div()
-                                    .w(px(60.0))
+                                    .w(ui_px(60.0))
                                     .text_color(muted)
                                     .child(format!("{} bit", net.width)),
                             )

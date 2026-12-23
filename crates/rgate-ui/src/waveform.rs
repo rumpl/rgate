@@ -4,8 +4,8 @@ use rgate_sim::Trace;
 use serde::{Deserialize, Serialize};
 use std::collections::{BTreeMap, BTreeSet};
 
-pub const ROW_HEIGHT: f32 = 28.0;
-pub const RULER_HEIGHT: f32 = 24.0;
+pub const ROW_HEIGHT: f32 = 28.0 * crate::theme::UI_SCALE;
+pub const RULER_HEIGHT: f32 = 24.0 * crate::theme::UI_SCALE;
 
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub enum Radix {
