@@ -1,6 +1,6 @@
 use super::mono_font;
-use crate::{app::GateApp, commands::Command};
-use gpui::{AnyElement, Context, FontWeight, Pixels, SharedString, div, prelude::*, px};
+use crate::{app::GateApp, commands::Command, theme::{UI_SCALE, ui_px}};
+use gpui::{AnyElement, Context, FontWeight, Pixels, SharedString, div, prelude::*};
 use gpui_component::{
     ActiveTheme, Icon, Selectable as _, Sizable as _,
     button::{Button, ButtonVariants as _},
@@ -64,7 +64,7 @@ impl GateApp {
                     }))
                     .into_any_element()
             } else {
-                div().size(px(20.0)).flex_none().into_any_element()
+                div().size(ui_px(20.0)).flex_none().into_any_element()
             };
             let mut content = h_flex()
                 .w_full()
@@ -105,7 +105,7 @@ impl GateApp {
                     .text_sm()
                     .selected(active)
                     .py_0p5()
-                    .pl(px(4.0 + row.depth as f32 * 14.0))
+                    .pl(ui_px(4.0 + row.depth as f32 * 14.0))
                     .child(content)
                     .on_click(cx.listener(move |this, _, _, cx| {
                         if this.chrome.module_list {
@@ -120,7 +120,7 @@ impl GateApp {
             .size_full()
             .child(
                 h_flex()
-                    .h(px(34.0))
+                    .h(ui_px(34.0))
                     .flex_none()
                     .px_2()
                     .gap_1()
@@ -269,7 +269,7 @@ impl GateApp {
         v_flex()
             .size_full()
             .child(
-                h_flex().h(px(34.0)).flex_none().px_2().child(
+                h_flex().h(ui_px(34.0)).flex_none().px_2().child(
                     TabBar::new("nets-tabs")
                         .segmented()
                         .xsmall()
@@ -308,7 +308,7 @@ impl GateApp {
                 let height = state.read(cx).sizes().first().copied();
                 if let Some(height) = height
                     && let Err(error) = app.update(cx, |this, _| {
-                        this.chrome.modules_height = f32::from(height)
+                        this.chrome.modules_height = f32::from(height) / UI_SCALE
                     })
                 {
                     eprintln!("sidebar resize ignored: {error}");
@@ -316,13 +316,13 @@ impl GateApp {
             })
             .child(
                 resizable_panel()
-                    .size(px(self.chrome.modules_height))
-                    .size_range(px(80.0)..Pixels::MAX)
+                    .size(ui_px(self.chrome.modules_height))
+                    .size_range(ui_px(80.0)..Pixels::MAX)
                     .child(self.modules_panel(cx)),
             )
             .child(
                 resizable_panel()
-                    .size_range(px(110.0)..Pixels::MAX)
+                    .size_range(ui_px(110.0)..Pixels::MAX)
                     .child(self.nets_panel(cx)),
             )
             .into_any_element()

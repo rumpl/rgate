@@ -1,5 +1,5 @@
-use crate::workspace::Preferences;
-use gpui::{App, AppContext, Context, Entity, Pixels, Subscription, Window, px};
+use crate::{theme::ui_px, workspace::Preferences};
+use gpui::{App, AppContext, Context, Entity, Pixels, Subscription, Window};
 use gpui_component::{
     input::{InputEvent, InputState},
     menu::PopupMenu,
@@ -65,9 +65,9 @@ impl PanelLayout {
                     if state
                         .sizes()
                         .get(index)
-                        .is_some_and(|actual| *actual != px(size))
+                        .is_some_and(|actual| *actual != ui_px(size))
                     {
-                        state.resize_panel(index, px(size), window, cx);
+                        state.resize_panel(index, ui_px(size), window, cx);
                     }
                 }
             });

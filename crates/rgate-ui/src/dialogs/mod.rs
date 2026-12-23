@@ -8,11 +8,11 @@ mod simulation;
 
 pub use property_model::{NetDialog, PropertyDialog};
 
-use crate::app::{GateApp, WorkspaceTab};
+use crate::{app::{GateApp, WorkspaceTab}, theme::ui_px};
 use anyhow::Result;
 use gpui::{
     AnyElement, App, AppContext, Context, Entity, FocusHandle, Focusable, Subscription, WeakEntity,
-    Window, div, prelude::*, px,
+    Window, div, prelude::*,
 };
 use gpui_component::{
     ActiveTheme, Sizable as _, WindowExt as _,
@@ -203,7 +203,7 @@ impl Render for DialogPart {
 pub(super) fn field_row(label: &'static str, field: &Entity<InputState>) -> AnyElement {
     h_flex()
         .gap_3()
-        .child(Label::new(label).w(px(140.0)).flex_none())
+        .child(Label::new(label).w(ui_px(140.0)).flex_none())
         .child(Input::new(field).small().flex_1())
         .into_any_element()
 }
@@ -313,7 +313,7 @@ impl GateApp {
                 let (confirm, cancel) = (app.clone(), app.clone());
                 dialog
                     .title(title)
-                    .w(px(width))
+                    .w(ui_px(width))
                     .close_button(closable)
                     .keyboard(closable)
                     .overlay_closable(false)

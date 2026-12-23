@@ -1,6 +1,6 @@
 use crate::{
     canvas::{stroke, text},
-    theme,
+    theme::{self, ui_px, ui_units},
     waveform::{ROW_HEIGHT, RULER_HEIGHT, WaveRow, WaveformSettings, tick_step, value_at},
 };
 use gpui::{App, Bounds, ContentMask, Pixels, Window, fill, point, px, rgb, size};
@@ -43,11 +43,10 @@ impl<'a> ScopePainter<'a> {
         palette: theme::Palette,
         bounds: Bounds<Pixels>,
     ) -> Self {
-        let labels = state
-            .label_width
-            .min((f32::from(bounds.size.width) * 0.6).max(100.0));
+        let labels = ui_units(state.label_width)
+            .min((f32::from(bounds.size.width) * 0.6).max(ui_units(100.0)));
         let x_start = bounds.left() + px(labels);
-        let width = (f32::from(bounds.size.width) - labels - 8.0).max(1.0);
+        let width = (f32::from(bounds.size.width) - labels - ui_units(8.0)).max(1.0);
         let start = state.visible_start(time);
         let end = start + state.span;
         Self {
@@ -136,8 +135,8 @@ impl<'a> ScopePainter<'a> {
             );
             text(
                 &format!("{at:.0}"),
-                point(self.x(at) + px(3.0), self.bounds.top() + px(2.0)),
-                11.0,
+                point(self.x(at) + ui_px(3.0), self.bounds.top() + ui_px(2.0)),
+                ui_units(11.0),
                 rgb(self.palette.muted).into(),
                 window,
                 cx,
@@ -146,8 +145,8 @@ impl<'a> ScopePainter<'a> {
         }
         text(
             "Signal / value at A",
-            self.bounds.origin + point(px(8.0), px(2.0)),
-            11.0,
+            self.bounds.origin + point(ui_px(8.0), ui_px(2.0)),
+            ui_units(11.0),
             rgb(self.palette.muted).into(),
             window,
             cx,
@@ -160,8 +159,8 @@ impl<'a> ScopePainter<'a> {
         if self.traces.is_empty() {
             text(
                 "Double-click a wire or use ○ in Nets to add a probe.",
-                self.bounds.origin + point(px(12.0), px(40.0)),
-                12.0,
+                self.bounds.origin + point(ui_px(12.0), ui_px(40.0)),
+                ui_units(12.0),
                 rgb(self.palette.muted).into(),
                 window,
                 cx,
@@ -193,8 +192,8 @@ impl<'a> ScopePainter<'a> {
                                 "▾"
                             }
                         ),
-                        point(self.bounds.left() + px(8.0), top + px(5.0)),
-                        11.0,
+                        point(self.bounds.left() + ui_px(8.0), top + ui_px(5.0)),
+                        ui_units(11.0),
                         rgb(self.palette.text).into(),
                         window,
                         cx,
@@ -213,7 +212,7 @@ impl<'a> ScopePainter<'a> {
             Some(ContentMask {
                 bounds: Bounds::new(
                     point(self.bounds.left(), top),
-                    size(px(self.labels - 4.0), px(ROW_HEIGHT)),
+                    size(px(self.labels - ui_units(4.0)), px(ROW_HEIGHT)),
                 ),
             }),
             |window| {
@@ -231,16 +230,16 @@ impl<'a> ScopePainter<'a> {
                     .unwrap_or_else(|| "—".into());
                 text(
                     &trace.name,
-                    point(self.bounds.left() + px(8.0), top + px(1.0)),
-                    10.0,
+                    point(self.bounds.left() + ui_px(8.0), top + ui_px(1.0)),
+                    ui_units(10.0),
                     rgb(self.palette.text).into(),
                     window,
                     cx,
                 );
                 text(
                     &value,
-                    point(self.bounds.left() + px(8.0), top + px(13.0)),
-                    9.0,
+                    point(self.bounds.left() + ui_px(8.0), top + ui_px(13.0)),
+                    ui_units(9.0),
                     rgb(self.palette.muted).into(),
                     window,
                     cx,
@@ -290,12 +289,12 @@ impl<'a> ScopePainter<'a> {
         window: &mut Window,
     ) {
         let color = self.palette.signal_color(&change.value);
-        let high = top + px(4.0);
-        let low = top + px(23.0);
+        let high = top + ui_px(4.0);
+        let low = top + ui_px(23.0);
         let bit_y = |bit: Logic| match bit {
             Logic::High => high,
             Logic::Low => low,
-            _ => top + px(13.0),
+            _ => top + ui_px(13.0),
         };
         let y = bit_y(change.value.bit(0));
         stroke(
@@ -329,22 +328,22 @@ impl<'a> ScopePainter<'a> {
         cx: &mut App,
     ) {
         let color = self.palette.signal_color(&change.value);
-        let high = top + px(4.0);
-        let low = top + px(23.0);
+        let high = top + ui_px(4.0);
+        let low = top + ui_px(23.0);
         stroke([point(a, high), point(b, high)], 1.2, color, false, window);
         stroke([point(a, low), point(b, low)], 1.2, color, false, window);
         stroke(
-            [point(a - px(2.0), high), point(a + px(2.0), low)],
+            [point(a - ui_px(2.0), high), point(a + ui_px(2.0), low)],
             1.2,
             color,
             false,
             window,
         );
-        if b - a > px(32.0) {
+        if b - a > ui_px(32.0) {
             text(
                 &self.state.radix(&trace.name).format(&change.value),
-                point(a + px(5.0), top + px(5.0)),
-                10.0,
+                point(a + ui_px(5.0), top + ui_px(5.0)),
+                ui_units(10.0),
                 color,
                 window,
                 cx,
@@ -374,8 +373,8 @@ impl<'a> ScopePainter<'a> {
                 );
                 text(
                     label,
-                    point(x + px(3.0), self.bounds.top() + px(10.0)),
-                    10.0,
+                    point(x + ui_px(3.0), self.bounds.top() + ui_px(10.0)),
+                    ui_units(10.0),
                     rgb(color).into(),
                     window,
                     cx,

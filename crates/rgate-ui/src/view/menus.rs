@@ -1,11 +1,11 @@
 use crate::{
     app::{ContextMenu, GateApp, OpenMenu},
     commands::{self, Command, MenuEntry},
-    theme::{Appearance, Theme},
+    theme::{Appearance, Theme, ui_px},
 };
 use gpui::{
     AnyElement, ClickEvent, Context, DismissEvent, Focusable, MouseButton, Pixels, SharedString,
-    WeakEntity, Window, anchored, deferred, div, prelude::*, px,
+    WeakEntity, Window, anchored, deferred, div, prelude::*,
 };
 use gpui_component::{
     ActiveTheme, Selectable as _, Sizable as _,
@@ -97,7 +97,7 @@ impl GateApp {
         let checks = self.menu_checks();
         let menu = PopupMenu::build(window, cx, move |menu, _, _| {
             menu_items(
-                menu.min_w(px(240.0)),
+                menu.min_w(ui_px(240.0)),
                 commands::entries(name),
                 app,
                 Some(checks),
@@ -194,7 +194,7 @@ impl GateApp {
                             deferred(
                                 anchored()
                                     .anchor(gpui::Anchor::TopLeft)
-                                    .snap_to_window_with_margin(px(8.0))
+                                    .snap_to_window_with_margin(ui_px(8.0))
                                     .child(div().occlude().top_1().child(menu)),
                             )
                             .with_priority(gpui_base::POPUP_PRIORITY),
@@ -204,7 +204,7 @@ impl GateApp {
         }
         let theme = cx.theme();
         h_flex()
-            .h(px(32.0))
+            .h(ui_px(32.0))
             .px_2()
             .flex_none()
             .bg(theme.title_bar)
@@ -283,7 +283,7 @@ impl GateApp {
         self.chrome.open_menu = None;
         let app = cx.weak_entity();
         let menu = PopupMenu::build(window, cx, move |menu, _, _| {
-            menu_items(menu.min_w(px(220.0)), entries, app, None)
+            menu_items(menu.min_w(ui_px(220.0)), entries, app, None)
         });
         menu.focus_handle(cx).focus(window, cx);
         let dismiss = cx.subscribe_in(&menu, window, |this, _, _: &DismissEvent, window, cx| {
@@ -304,7 +304,7 @@ impl GateApp {
             deferred(
                 anchored()
                     .position(menu.position)
-                    .snap_to_window_with_margin(px(8.0))
+                    .snap_to_window_with_margin(ui_px(8.0))
                     .child(menu.menu.clone()),
             )
             .with_priority(gpui_base::POPUP_PRIORITY)

@@ -1,5 +1,5 @@
-use crate::{app::GateApp, commands::Command};
-use gpui::{AnyElement, Context, prelude::*, px};
+use crate::{app::GateApp, commands::Command, theme::ui_px};
+use gpui::{AnyElement, Context, prelude::*};
 use gpui_component::{
     ActiveTheme, Disableable as _, Icon, Selectable as _, Sizable as _,
     button::{Button, ButtonVariants as _},
@@ -260,9 +260,9 @@ impl GateApp {
                 false,
                 cx,
             ));
-        let separator = || Separator::vertical().h(px(18.0)).mx_1();
+        let separator = || Separator::vertical().h(ui_px(18.0)).mx_1();
         Toolbar::new("main-toolbar")
-            .h(px(32.0))
+            .h(ui_px(32.0))
             .w_full()
             .px_2()
             .bg(cx.theme().background)

@@ -1,4 +1,19 @@
-use gpui::{Hsla, rgb};
+use gpui::{Hsla, Pixels, rgb};
+
+/// Scale factor for the application chrome (menus, toolbars, panes, dialogs
+/// and integrated editors). The layout is sized for macOS; Linux starts
+/// smaller until an in-app UI scale preference is introduced.
+pub const UI_SCALE: f32 = if cfg!(target_os = "linux") { 0.6 } else { 1.0 };
+
+/// Chrome pixels designed at 100% and scaled by [`UI_SCALE`].
+pub fn ui_px(value: f32) -> Pixels {
+    gpui::px(value * UI_SCALE)
+}
+
+/// Scalar form of [`ui_px`] for layout constants stored as `f32`.
+pub fn ui_units(value: f32) -> f32 {
+    value * UI_SCALE
+}
 
 /// Drawing style of the schematic canvas. The surrounding chrome always uses
 /// GPUI Kit, so this only affects gates, wires and the drawing surface.
@@ -153,13 +168,12 @@ impl Palette {
 /// Application chrome is independent of the schematic drawing style.
 /// Small radii and restrained surfaces keep this an editor, not a set of cards.
 pub fn apply_chrome(appearance: Appearance, cx: &mut gpui::App) {
-    use gpui::px;
     gpui_component::Theme::update(cx, |theme| {
         let dark = appearance.is_dark();
         let color = |light, dark_color| rgb(if dark { dark_color } else { light }).into();
-        theme.radius = px(4.0);
-        theme.radius_lg = px(6.0);
-        theme.font_size = px(16.0);
+        theme.radius = ui_px(4.0);
+        theme.radius_lg = ui_px(6.0);
+        theme.font_size = ui_px(16.0);
         theme.focus_ring = true;
         if cfg!(target_family = "wasm") {
             theme.font_family = "IBM Plex Sans".into();

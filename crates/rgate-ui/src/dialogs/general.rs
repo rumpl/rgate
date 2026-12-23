@@ -1,6 +1,6 @@
 use super::{error_text, field_row};
-use crate::app::GateApp;
-use gpui::{AnyElement, Context, Entity, FontWeight, SharedString, div, prelude::*, px};
+use crate::{app::GateApp, theme::ui_px};
+use gpui::{AnyElement, Context, Entity, FontWeight, SharedString, div, prelude::*};
 use gpui_component::{
     ActiveTheme, Icon, Sizable as _,
     button::{Button, ButtonVariants as _},
@@ -21,7 +21,7 @@ impl GateApp {
     ) -> AnyElement {
         let muted = cx.theme().muted_foreground;
         let results = rgate_editor::search(self.editor.circuit(), &query.read(cx).value());
-        let mut list = v_flex().id("find-results").h(px(300.0));
+        let mut list = v_flex().id("find-results").h(ui_px(300.0));
         if results.is_empty() {
             list = list.child(div().p_2().text_color(muted).child(
                 "Type to find gates/nets across module definitions (up to 200 results).",
@@ -136,7 +136,7 @@ impl GateApp {
             .child(
                 h_flex()
                     .gap_4()
-                    .child(Icon::new(IconName::Cpu).size(px(56.0)))
+                    .child(Icon::new(IconName::Cpu).size(ui_px(56.0)))
                     .child(
                         v_flex()
                             .gap_1()

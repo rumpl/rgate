@@ -1,11 +1,12 @@
 use crate::{
     app::GateApp,
     scope,
+    theme::{UI_SCALE, ui_px, ui_units},
     waveform::{ROW_HEIGHT, RULER_HEIGHT, Radix, WaveRow, WaveformSettings},
 };
 use gpui::{
     AnyElement, Bounds, Context, CursorStyle, Entity, MouseButton, Pixels, SharedString, Window,
-    canvas, div, prelude::*, px,
+    canvas, div, prelude::*,
 };
 use gpui_component::{
     ActiveTheme, Selectable as _, Sizable as _,
@@ -51,13 +52,12 @@ impl WaveformController {
     }
 
     pub fn labels_width(&self) -> f32 {
-        self.settings
-            .label_width
-            .min((f32::from(self.bounds.size.width) * 0.6).max(100.0))
+        ui_units(self.settings.label_width)
+            .min((f32::from(self.bounds.size.width) * 0.6).max(ui_units(100.0)))
     }
 
     pub fn plot_width(&self) -> f32 {
-        (f32::from(self.bounds.size.width) - self.labels_width() - 8.0).max(1.0)
+        (f32::from(self.bounds.size.width) - self.labels_width() - ui_units(8.0)).max(1.0)
     }
 
     pub fn time_at(&self, x: Pixels, sim_time: u64) -> u64 {
@@ -164,15 +164,15 @@ impl WaveformController {
                     .max(0.0)
             }
             Some(WaveDrag::Labels) if event.dragging() => {
-                self.settings.label_width =
-                    f32::from(event.position.x - self.bounds.left()).clamp(100.0, 600.0)
+                let local = f32::from(event.position.x - self.bounds.left());
+                self.settings.label_width = (local / UI_SCALE).clamp(100.0, 600.0);
             }
             _ => {}
         }
     }
 
     pub fn handle_scroll(&mut self, event: &gpui::ScrollEvent, traces: &[Trace], sim_time: u64) {
-        let delta = event.delta.pixel_delta(px(24.0));
+        let delta = event.delta.pixel_delta(ui_px(24.0));
         if event.modifiers.platform || event.modifiers.control {
             let fraction =
                 (f32::from(event.position.x - self.bounds.left()) - self.labels_width())
@@ -195,7 +195,7 @@ impl WaveformController {
         } else {
             let rows = self.settings.rows(traces).len();
             self.settings.row_offset = (self.settings.row_offset as i64
-                - (f32::from(delta.y) / 24.0).round() as i64)
+                - (f32::from(delta.y) / ui_units(24.0)).round() as i64)
                 .clamp(0, rows.saturating_sub(1) as i64)
                 as usize;
         }
@@ -244,7 +244,7 @@ impl GateApp {
             .id("wave-toolbar")
             .overflow_x_scroll()
             .flex_none()
-            .h(px(30.0))
+            .h(ui_px(30.0))
             .px_1()
             .gap_0p5()
             .child(
@@ -295,7 +295,7 @@ impl GateApp {
                         .move_selected(false, &this.sim.traces())
                 }),
             );
-        toolbar = toolbar.child(Separator::vertical().h(px(14.0)).mx_1());
+        toolbar = toolbar.child(Separator::vertical().h(ui_px(14.0)).mx_1());
         for radix in Radix::ALL {
             toolbar = toolbar.child(
                 Button::new(SharedString::from(format!("wave-radix-{radix:?}")))
@@ -312,7 +312,7 @@ impl GateApp {
             );
         }
         toolbar = toolbar
-            .child(Separator::vertical().h(px(14.0)).mx_1())
+            .child(Separator::vertical().h(ui_px(14.0)).mx_1())
             .child(self.wave_button(
                 "wave-clear-cursors",
                 "Clear A/B".into(),
@@ -401,7 +401,7 @@ impl GateApp {
                     .gap_2()
                     .child(
                         div()
-                            .w(px(180.0))
+                            .w(ui_px(180.0))
                             .flex_none()
                             .child(Input::new(&self.waveform.search).xsmall().cleanable(true)),
                     )
@@ -477,7 +477,7 @@ impl GateApp {
             )
             .child(
                 div()
-                    .h(px(20.0))
+                    .h(ui_px(20.0))
                     .flex_none()
                     .px_2()
                     .text_xs()

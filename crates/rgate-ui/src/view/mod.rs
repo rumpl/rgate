@@ -7,10 +7,10 @@ mod workspace;
 use crate::{
     app::{GateApp, WorkspaceTab},
     commands::{self, Command},
-    theme::{Appearance, Theme},
+    theme::{Appearance, Theme, UI_SCALE, ui_px},
 };
 use gpui::{
-    AnyElement, App, Context, MouseButton, Pixels, SharedString, Window, div, prelude::*, px,
+    AnyElement, App, Context, MouseButton, Pixels, SharedString, Window, div, prelude::*,
 };
 use gpui_component::{
     ActiveTheme, Selectable as _, Sizable as _, Theme as KitTheme, ThemeMode,
@@ -83,7 +83,7 @@ impl GateApp {
         };
         StatusBar::new()
             .left(format!("File: {file}{dirty}"))
-            .left(Separator::vertical().h(px(12.0)))
+            .left(Separator::vertical().h(ui_px(12.0)))
             .left(format!(
                 "Module: {}",
                 self.sim
@@ -118,14 +118,14 @@ impl GateApp {
                 let height = state.read(cx).sizes().get(1).copied();
                 if let Some(height) = height
                     && let Err(error) = center_app.update(cx, |this, _| {
-                        this.chrome.bottom_height = f32::from(height)
+                        this.chrome.bottom_height = f32::from(height) / UI_SCALE
                     })
                 {
                     eprintln!("panel resize ignored: {error}");
                 }
             })
             .child(
-                resizable_panel().size_range(px(160.0)..Pixels::MAX).child(
+                resizable_panel().size_range(ui_px(160.0)..Pixels::MAX).child(
                     v_flex()
                         .size_full()
                         .bg(background)
@@ -135,8 +135,8 @@ impl GateApp {
             )
             .child(
                 resizable_panel()
-                    .size(px(self.chrome.bottom_height))
-                    .size_range(px(80.0)..px(380.0))
+                    .size(ui_px(self.chrome.bottom_height))
+                    .size_range(ui_px(80.0)..ui_px(380.0))
                     .flex_none()
                     .child(self.bottom_panel(window, cx)),
             );
@@ -146,8 +146,8 @@ impl GateApp {
                 let sizes = state.read(cx).sizes().clone();
                 if let [sidebar, _, components] = sizes[..]
                     && let Err(error) = main_app.update(cx, |this, _| {
-                        this.chrome.sidebar_width = f32::from(sidebar);
-                        this.chrome.components_width = f32::from(components);
+                        this.chrome.sidebar_width = f32::from(sidebar) / UI_SCALE;
+                        this.chrome.components_width = f32::from(components) / UI_SCALE;
                     })
                 {
                     eprintln!("panel resize ignored: {error}");
@@ -155,21 +155,21 @@ impl GateApp {
             })
             .child(
                 resizable_panel()
-                    .size(px(self.chrome.sidebar_width))
-                    .size_range(px(150.0)..px(400.0))
+                    .size(ui_px(self.chrome.sidebar_width))
+                    .size_range(ui_px(150.0)..ui_px(400.0))
                     .flex_none()
                     .bg(sidebar_bg)
                     .child(self.sidebar(cx)),
             )
             .child(
                 resizable_panel()
-                    .size_range(px(200.0)..Pixels::MAX)
+                    .size_range(ui_px(200.0)..Pixels::MAX)
                     .child(center),
             )
             .child(
                 resizable_panel()
-                    .size(px(self.chrome.components_width))
-                    .size_range(px(150.0)..px(600.0))
+                    .size(ui_px(self.chrome.components_width))
+                    .size_range(ui_px(150.0)..ui_px(600.0))
                     .flex_none()
                     .bg(sidebar_bg)
                     .child(self.component_sidebar(cx)),

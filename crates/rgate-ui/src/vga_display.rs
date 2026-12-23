@@ -1,4 +1,4 @@
-use crate::app::{Dialog, GateApp};
+use crate::{app::{Dialog, GateApp}, theme::ui_px};
 use gpui::{AnyElement, Bounds, Context, canvas, div, fill, point, prelude::*, px, rgb, size};
 
 impl GateApp {
@@ -21,13 +21,13 @@ impl GateApp {
         div()
             .flex()
             .flex_col()
-            .gap(px(8.0))
+            .gap(ui_px(8.0))
             .child(format!(
                 "{width}×{height} · frames: {frames} · pixels sampled: {pixel_count} · sync/range errors: {errors}"
             ))
             .child(
                 div()
-                    .h(px(340.0))
+                    .h(ui_px(340.0))
                     .w_full()
                     .child(
                         canvas(
@@ -69,7 +69,7 @@ impl GateApp {
             .child(
                 div()
                     .flex()
-                    .gap(px(8.0))
+                    .gap(ui_px(8.0))
                     .child(
                         div()
                             .id("vga-next-frame")
